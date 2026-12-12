@@ -31,7 +31,7 @@ jobs:
           ./gradlew :server-NeoForge:fatJar --console=plain --stacktrace 2>&1 | tee build.log
 
       - name: Upload log
-        if: always()
+        if: failure()
         run: |
           if [ -f build.log ]; then tail -c 200000 build.log > ci-log.txt; fi
           git config user.name "kajiuli"
