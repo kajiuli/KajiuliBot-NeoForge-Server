@@ -178,13 +178,13 @@ private class NeoForgeExecution(private val plugin: NeoForgeAdapter) : HExecutio
             try {
                 buffer.setLength(0)
                 val srv = plugin.server ?: throw IllegalStateException("服务器尚未启动")
-                val result = srv.commands.performPrefixedCommand(plugin.captureSource(buffer), cleaned)
+                // 1.21 里 performPrefixedCommand 不再返回执行结果数，只能靠回执文本判断
+                srv.commands.performPrefixedCommand(plugin.captureSource(buffer), cleaned)
 
                 val lines = buffer.toString().lines().map { it.trim() }.filter { it.isNotEmpty() }
                 val failure = lines.firstOrNull { line -> FAILURE_PATTERNS.any { it.containsMatchIn(line) } }
                 receipt = when {
                     failure != null -> "执行失败：$failure（命令：/$cleaned）"
-                    result <= 0 && lines.isEmpty() -> "执行失败：命令未执行（不存在或没有权限）（命令：/$cleaned）"
                     else -> {
                         val extra = lines.joinToString(" ").take(200)
                         if (extra.isBlank()) "执行成功：/$cleaned" else "执行成功：/$cleaned\n$extra"
