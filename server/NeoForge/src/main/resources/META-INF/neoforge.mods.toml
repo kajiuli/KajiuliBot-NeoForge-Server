@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="AGPL-3.0"
+issueTrackerURL="https://github.com/kajiuli/KajiuliBot-NeoForge-Server/issues"
+
+[[mods]]
+modId="kajiulibot"
+version="${version}"
+displayName="KajiuliBot"
+description='''KajiuliBot NeoForge adapter - QQ group bridge.'''
+authors="HuoHuas001"
+
+[[dependencies.kajiulibot]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="SERVER"
+[[dependencies.kajiulibot]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="SERVER"
